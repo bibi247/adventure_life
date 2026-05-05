@@ -1,0 +1,78 @@
+{
+  "nav": {
+    "home": "Home",
+    "about": "About Us",
+    "brands": "Brands",
+    "contact": "Contact",
+    "login": "Login",
+    "signup": "Sign Up",
+    "logout": "Logout"
+  },
+  "hero": {
+    "title": "Open Adventures",
+    "subtitle": "Premium Automotive & Off-Road Brands",
+    "description": "Quality products from Australia, USA, and Canada in Mongolia",
+    "cta": "View Brands",
+    "learnMore": "Learn More"
+  },
+  "about": {
+    "title": "About Us",
+    "description": "Open Adventures is the official distributor of automotive accessories and off-road equipment from Australia, USA, and Canada, supplying quality products to Mongolia.",
+    "stats": {
+      "brands": "16+ Brands",
+      "experience": "10+ Years",
+      "products": "500+ Products"
+    }
+  },
+  "brands": {
+    "title": "Our Brands",
+    "description": "We collaborate with world-renowned automotive brands",
+    "viewAll": "View All",
+    "categories": {
+      "automotive": "Automotive Parts",
+      "camping": "Camping & Outdoor"
+    }
+  },
+  "contact": {
+    "title": "Contact Us",
+    "description": "Get in touch with us using the information below",
+    "phone": "Phone",
+    "email": "Email",
+    "address": "Address",
+    "form": {
+      "name": "Name",
+      "email": "Email",
+      "message": "Message",
+      "submit": "Send",
+      "success": "Message sent successfully!"
+    }
+  },
+  "footer": {
+    "rights": "All rights reserved",
+    "links": {
+      "about": "About Us",
+      "contact": "Contact",
+      "privacy": "Privacy Policy",
+      "terms": "Terms of Service"
+    }
+  },
+  "login": {
+    "title": "Login",
+    "email": "Email",
+    "password": "Password",
+    "submit": "Login",
+    "noAccount": "Don't have an account?",
+    "signup": "Sign Up",
+    "forgotPassword": "Forgot password?"
+  },
+  "signup": {
+    "title": "Sign Up",
+    "name": "Name",
+    "email": "Email",
+    "password": "Password",
+    "confirmPassword": "Confirm Password",
+    "submit": "Sign Up",
+    "hasAccount": "Already have an account?",
+    "login": "Login"
+  }
+}

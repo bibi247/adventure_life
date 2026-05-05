@@ -1,13 +1,15 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import Link from "next/link";
 import { motion } from "framer-motion";
-import { ExternalLink, Truck, Mountain } from "lucide-react";
+import { ExternalLink, Truck, Mountain, ChevronRight } from "lucide-react";
 import { useInView } from "react-intersection-observer";
 
 const automotiveBrands = [
   {
     name: "Forbes Camper",
+    slug: "forbes-camper",
     url: "https://www.marketdirect.com.au/",
     description: "Австрали бренд. Австралийн бартаат замын аяллын чиргүүл үйлдвэрлэгч компани.",
     country: "🇦🇺 Австрали",
@@ -15,6 +17,7 @@ const automotiveBrands = [
   },
   {
     name: "King Shocks",
+    slug: "king-shocks",
     url: "https://kingshocks.com/",
     description: "АНУ бренд. Бартаат замд зориулсан амортизатор үйлдвэрлэгч. Дэлхийн №1 амортизатор гэж яддаг. SUV болон PICK UP машинуудад зориулсан.",
     country: "🇺🇸 АНУ",
@@ -22,6 +25,7 @@ const automotiveBrands = [
   },
   {
     name: "Method",
+    slug: "method",
     url: "https://www.methodracewheels.com/",
     description: "АНУ бренд. Бартаат замд зориулсан обуд үйлдвэрлэгч. Мөн бохон уралдааны машинуудад буюу SUV болон PICK UP автомашинуудад зориулсан.",
     country: "🇺🇸 АНУ",
@@ -29,6 +33,7 @@ const automotiveBrands = [
   },
   {
     name: "Venom Power Tires",
+    slug: "venom-power-tires",
     url: "https://www.venompowertires.com/",
     description: "АНУ бренд. Trans America Tire компанийн 2 бренд. АНУ-ийн стандартаараа даац өндөртэй, зуван дугуй үйлдвэрлэгч.",
     country: "🇺🇸 АНУ",
@@ -36,6 +41,7 @@ const automotiveBrands = [
   },
   {
     name: "Predator tires",
+    slug: "predator-tires",
     url: "https://www.predatortires.com/",
     description: "АНУ бренд. Trans America Tire компанийн 2 бренд. АНУ-ийн стандартаараа даац өндөртэй, зуван дугуй үйлдвэрлэгч.",
     country: "🇺🇸 АНУ",
@@ -43,6 +49,7 @@ const automotiveBrands = [
   },
   {
     name: "Airlift",
+    slug: "airlift",
     url: "https://www.airliftcompany.com/",
     description: "АНУ бренд. Машины даацыг нэмэгдүүлэгч хийн нум үйлдвэрлэгч.",
     country: "🇺🇸 АНУ",
@@ -50,6 +57,7 @@ const automotiveBrands = [
   },
   {
     name: "Titan fuel tanks",
+    slug: "titan-fuel-tanks",
     url: "https://titanfueltanks.info/",
     description: "АНУ бренд. Цэргийн зориулалттай нэмэлт бак үйлдвэрлэгч үйлдвэр. тэр стандартаараа мөн SUV болон PICK UP машины нэмэлт бак үйлдвэрлэгч.",
     country: "🇺🇸 АНУ",
@@ -57,6 +65,7 @@ const automotiveBrands = [
   },
   {
     name: "Timbren",
+    slug: "timbren",
     url: "https://timbren.com/",
     description: "Канад бренд. Авто машины даацыг нэмэгдүүлэгч Bump Stops үйлдвэрлэгч.",
     country: "🇨🇦 Канад",
@@ -64,6 +73,7 @@ const automotiveBrands = [
   },
   {
     name: "Wild Land",
+    slug: "wild-land",
     url: "https://www.iwildland.com/",
     description: "Авто машины ачааны майхан болон аяллын хэрэгсэл үйлдвэрлэгч",
     country: "🇨🇳 Хятад",
@@ -71,6 +81,7 @@ const automotiveBrands = [
   },
   {
     name: "JUSN design",
+    slug: "jusn-design",
     url: "https://www.jusnusa.com/",
     description: "Авто машины ачааны тоноглол үйлдвэрлэгч компани",
     country: "🇺🇸 АНУ",
@@ -78,6 +89,7 @@ const automotiveBrands = [
   },
   {
     name: "OPTIMA",
+    slug: "optima",
     url: "https://www.optimabatteries.com/",
     description: "Авто машины AGM баттери үйлдвэрлэгч.",
     country: "🇺🇸 АНУ",
@@ -85,6 +97,7 @@ const automotiveBrands = [
   },
   {
     name: "WARN",
+    slug: "warn",
     url: "https://international.warn.com/",
     description: "АНУ бренд. Авто машины WINCH үйлдвэрлэгч компани",
     country: "🇺🇸 АНУ",
@@ -92,6 +105,7 @@ const automotiveBrands = [
   },
   {
     name: "FOX shocks",
+    slug: "fox-shocks",
     url: "https://ridefox.com/",
     description: "Уралдааны унадаг дугуй, мотоцикл, авто машины спорт амортизатор үйлдвэрлэгч. Мөн нийтийн хэрэглээний SUV болон PICK UP машинд амортизатор үйлдвэрлэгч.",
     country: "🇺🇸 АНУ",
@@ -99,6 +113,7 @@ const automotiveBrands = [
   },
   {
     name: "T-max",
+    slug: "t-max",
     url: "https://www.tmax.biz/en/",
     description: "Авто машины татлага, дюкрат зэрэг оффроуд хэрэгсэл үйлдвэрлэгч",
     country: "🇨🇳 Хятад",
@@ -106,6 +121,7 @@ const automotiveBrands = [
   },
   {
     name: "Fenix 4x4 accessories",
+    slug: "fenix-4x4",
     url: "",
     description: "Шинээр хөгжүүлэх гэж буй бренд",
     country: "🇨🇳 Хятад",
@@ -113,6 +129,7 @@ const automotiveBrands = [
   },
   {
     name: "BDS suspension",
+    slug: "bds-suspension",
     url: "https://bds-suspension.com/",
     description: "Авто машины явах эд ангийн үйлдвэрлэгч.",
     country: "🇺🇸 АНУ",
@@ -123,6 +140,7 @@ const automotiveBrands = [
 const campingBrands = [
   {
     name: "Loo Seal",
+    slug: "loo-seal",
     url: "https://tomtur.de/",
     description: "Герман бренд. Аялал болон агуйн хэрэглээнд зориулсан усгүй нойл. Бордоо болгон бас боловсруулдаг.",
     country: "🇩🇪 Герман",
@@ -133,11 +151,6 @@ const campingBrands = [
 export default function BrandsSection() {
   const t = useTranslations("brands");
   const [ref, inView] = useInView({ triggerOnce: true, threshold: 0.1 });
-
-  const categories = [
-    { id: "automotive", label: t("categories.automotive"), icon: Truck },
-    { id: "camping", label: t("categories.camping"), icon: Mountain },
-  ];
 
   return (
     <section ref={ref} className="py-24 bg-gray-50" id="brands">
@@ -177,29 +190,39 @@ export default function BrandsSection() {
                   initial={{ opacity: 0, y: 20 }}
                   animate={inView ? { opacity: 1, y: 0 } : {}}
                   transition={{ duration: 0.5, delay: 0.1 * index }}
-                  className="group bg-white rounded-xl border border-gray-200 p-6 hover:shadow-lg transition-shadow"
                 >
-                  <div className="flex items-start justify-between mb-3">
-                    <div>
-                      <h4 className="text-lg font-bold text-gray-900 group-hover:text-blue-600 transition-colors">
-                        {brand.name}
-                      </h4>
-                      <span className="text-sm text-gray-500">{brand.country}</span>
+                  <Link href={`/brands/${brand.slug}`}>
+                    <div className="group bg-white rounded-xl border border-gray-200 p-6 hover:shadow-lg transition-all cursor-pointer h-full">
+                      <div className="flex items-start justify-between mb-3">
+                        <div>
+                          <h4 className="text-lg font-bold text-gray-900 group-hover:text-blue-600 transition-colors">
+                            {brand.name}
+                          </h4>
+                          <span className="text-sm text-gray-500">{brand.country}</span>
+                        </div>
+                        <ChevronRight className="w-5 h-5 text-gray-400 group-hover:text-blue-600 transition-colors" />
+                      </div>
+                      <p className="text-sm text-gray-600 leading-relaxed mb-4">
+                        {brand.description}
+                      </p>
+                      <div className="flex items-center justify-between">
+                        <span className="text-sm font-medium text-blue-600 group-hover:underline">
+                          Бүтээгдэхүүнүүдийг үзэх
+                        </span>
+                        {brand.url && (
+                          <a
+                            href={brand.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={(e) => e.stopPropagation()}
+                            className="text-gray-400 hover:text-blue-600 transition-colors"
+                          >
+                            <ExternalLink className="w-4 h-4" />
+                          </a>
+                        )}
+                      </div>
                     </div>
-                    {brand.url && (
-                      <a
-                        href={brand.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-gray-400 hover:text-blue-600 transition-colors"
-                      >
-                        <ExternalLink className="w-5 h-5" />
-                      </a>
-                    )}
-                  </div>
-                  <p className="text-sm text-gray-600 leading-relaxed">
-                    {brand.description}
-                  </p>
+                  </Link>
                 </motion.div>
               ))}
             </div>
@@ -222,29 +245,39 @@ export default function BrandsSection() {
                   initial={{ opacity: 0, y: 20 }}
                   animate={inView ? { opacity: 1, y: 0 } : {}}
                   transition={{ duration: 0.5, delay: 0.1 * index }}
-                  className="group bg-white rounded-xl border border-gray-200 p-6 hover:shadow-lg transition-shadow"
                 >
-                  <div className="flex items-start justify-between mb-3">
-                    <div>
-                      <h4 className="text-lg font-bold text-gray-900 group-hover:text-green-600 transition-colors">
-                        {brand.name}
-                      </h4>
-                      <span className="text-sm text-gray-500">{brand.country}</span>
+                  <Link href={`/brands/${brand.slug}`}>
+                    <div className="group bg-white rounded-xl border border-gray-200 p-6 hover:shadow-lg transition-all cursor-pointer h-full">
+                      <div className="flex items-start justify-between mb-3">
+                        <div>
+                          <h4 className="text-lg font-bold text-gray-900 group-hover:text-green-600 transition-colors">
+                            {brand.name}
+                          </h4>
+                          <span className="text-sm text-gray-500">{brand.country}</span>
+                        </div>
+                        <ChevronRight className="w-5 h-5 text-gray-400 group-hover:text-green-600 transition-colors" />
+                      </div>
+                      <p className="text-sm text-gray-600 leading-relaxed mb-4">
+                        {brand.description}
+                      </p>
+                      <div className="flex items-center justify-between">
+                        <span className="text-sm font-medium text-green-600 group-hover:underline">
+                          Бүтээгдэхүүнүүдийг үзэх
+                        </span>
+                        {brand.url && (
+                          <a
+                            href={brand.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={(e) => e.stopPropagation()}
+                            className="text-gray-400 hover:text-green-600 transition-colors"
+                          >
+                            <ExternalLink className="w-4 h-4" />
+                          </a>
+                        )}
+                      </div>
                     </div>
-                    {brand.url && (
-                      <a
-                        href={brand.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-gray-400 hover:text-green-600 transition-colors"
-                      >
-                        <ExternalLink className="w-5 h-5" />
-                      </a>
-                    )}
-                  </div>
-                  <p className="text-sm text-gray-600 leading-relaxed">
-                    {brand.description}
-                  </p>
+                  </Link>
                 </motion.div>
               ))}
             </div>

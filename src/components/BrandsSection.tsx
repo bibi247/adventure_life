@@ -210,15 +210,16 @@ export default function BrandsSection() {
                           Бүтээгдэхүүнүүдийг үзэх
                         </span>
                         {brand.url && (
-                          <a
-                            href={brand.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            onClick={(e) => e.stopPropagation()}
-                            className="text-gray-400 hover:text-blue-600 transition-colors"
+                          <button
+                            onClick={(e) => {
+                              e.preventDefault();
+                              e.stopPropagation();
+                              window.open(brand.url, '_blank');
+                            }}
+                            className="text-gray-400 hover:text-blue-600 transition-colors p-1"
                           >
                             <ExternalLink className="w-4 h-4" />
-                          </a>
+                          </button>
                         )}
                       </div>
                     </div>
@@ -265,15 +266,16 @@ export default function BrandsSection() {
                           Бүтээгдэхүүнүүдийг үзэх
                         </span>
                         {brand.url && (
-                          <a
-                            href={brand.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            onClick={(e) => e.stopPropagation()}
-                            className="text-gray-400 hover:text-green-600 transition-colors"
+                          <button
+                            onClick={(e) => {
+                              e.preventDefault();
+                              e.stopPropagation();
+                              window.open(brand.url, '_blank');
+                            }}
+                            className="text-gray-400 hover:text-green-600 transition-colors p-1"
                           >
                             <ExternalLink className="w-4 h-4" />
-                          </a>
+                          </button>
                         )}
                       </div>
                     </div>

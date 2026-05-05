@@ -3,11 +3,15 @@
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import { Mail, Lock, LogIn, ArrowLeft, Eye, EyeOff } from "lucide-react";
+import { useAuth } from "@/contexts/AuthContext";
 
 export default function LoginPage() {
   const t = useTranslations("login");
+  const router = useRouter();
+  const { login } = useAuth();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -25,11 +29,19 @@ export default function LoginPage() {
 
     setIsLoading(true);
     
-    // Simulate API call
-    setTimeout(() => {
+    try {
+      const result = await login(email, password);
+      if (result.success) {
+        router.push("/");
+        router.refresh();
+      } else {
+        setError(result.error || "Нэвтрэхэд алдаа гарлаа");
+      }
+    } catch {
+      setError("Сервертэй холбогдоход алдаа гарлаа");
+    } finally {
       setIsLoading(false);
-      alert("Нэвтрэх амжилттай! (Demo)");
-    }, 1500);
+    }
   };
 
   return (
@@ -40,7 +52,6 @@ export default function LoginPage() {
         transition={{ duration: 0.6 }}
         className="max-w-md w-full"
       >
-        {/* Back Button */}
         <Link
           href="/"
           className="inline-flex items-center gap-2 text-sm text-gray-600 hover:text-blue-600 mb-8 transition-colors"
@@ -118,12 +129,6 @@ export default function LoginPage() {
                 <input type="checkbox" className="w-4 h-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500" />
                 <span className="text-sm text-gray-600">Намайг сана</span>
               </label>
-              <Link
-                href="/forgot-password"
-                className="text-sm text-blue-600 hover:text-blue-700 font-medium"
-              >
-                {t("forgotPassword")}
-              </Link>
             </div>
 
             <button

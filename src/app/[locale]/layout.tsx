@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages } from "next-intl/server";
 import ApolloClientProvider from "@/lib/apollo/provider";
+import { AuthProvider } from "@/contexts/AuthContext";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import "../globals.css";
@@ -43,11 +44,13 @@ export default async function LocaleLayout({
     >
       <body className="min-h-full flex flex-col">
         <NextIntlClientProvider messages={messages}>
-          <ApolloClientProvider>
-            <Header locale={locale} />
-            <main className="flex-1">{children}</main>
-            <Footer />
-          </ApolloClientProvider>
+          <AuthProvider>
+            <ApolloClientProvider>
+              <Header locale={locale} />
+              <main className="flex-1">{children}</main>
+              <Footer />
+            </ApolloClientProvider>
+          </AuthProvider>
         </NextIntlClientProvider>
       </body>
     </html>

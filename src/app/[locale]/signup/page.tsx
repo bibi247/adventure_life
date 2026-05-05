@@ -3,11 +3,15 @@
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import { Mail, Lock, UserPlus, User, ArrowLeft, Eye, EyeOff } from "lucide-react";
+import { useAuth } from "@/contexts/AuthContext";
 
 export default function SignupPage() {
   const t = useTranslations("signup");
+  const router = useRouter();
+  const { signup } = useAuth();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -35,11 +39,19 @@ export default function SignupPage() {
 
     setIsLoading(true);
     
-    // Simulate API call
-    setTimeout(() => {
+    try {
+      const result = await signup(name, email, password);
+      if (result.success) {
+        router.push("/");
+        router.refresh();
+      } else {
+        setError(result.error || "Бүртгэхэд алдаа гарлаа");
+      }
+    } catch {
+      setError("Сервертэй холбогдоход алдаа гарлаа");
+    } finally {
       setIsLoading(false);
-      alert("Бүртгэл амжилттай! (Demo)");
-    }, 1500);
+    }
   };
 
   return (
@@ -50,7 +62,6 @@ export default function SignupPage() {
         transition={{ duration: 0.6 }}
         className="max-w-md w-full"
       >
-        {/* Back Button */}
         <Link
           href="/"
           className="inline-flex items-center gap-2 text-sm text-gray-600 hover:text-green-600 mb-8 transition-colors"
@@ -151,13 +162,6 @@ export default function SignupPage() {
                   placeholder="••••••••"
                 />
               </div>
-            </div>
-
-            <div className="flex items-center gap-2">
-              <input type="checkbox" className="w-4 h-4 rounded border-gray-300 text-green-600 focus:ring-green-500" />
-              <span className="text-sm text-gray-600">
-                Би <Link href="/terms" className="text-green-600 hover:underline">үйлчилгээний нөхцөл</Link>ийг зөвшөөрч байна
-              </span>
             </div>
 
             <button
